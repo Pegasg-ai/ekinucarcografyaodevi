@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanal Saha Çalışması | Gediz Deltası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <nav class="slide-nav">
+        <div class="nav-dot active" data-slide="0"></div>
+        <div class="nav-dot" data-slide="1"></div>
+        <div class="nav-dot" data-slide="2"></div>
+        <div class="nav-dot" data-slide="3"></div>
+        <div class="nav-dot" data-slide="4"></div>
+        <div class="nav-dot" data-slide="5"></div>
+        <div class="nav-dot" data-slide="6"></div>
+        <div class="nav-dot" data-slide="7"></div>
+        <div class="nav-dot" data-slide="8"></div>
+        <div class="nav-dot" data-slide="9"></div>
+    </nav>
+
+    <!-- SLIDE 1: Kapak -->
+    <section class="slide slide-cover" id="slide-0">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+            <div class="cover-badge">10. SINIF COĞRAFYA • PERFORMANS ÖDEVİ</div>
+            <h1 class="cover-title">Sanal Saha Çalışması</h1>
+            <h2 class="cover-subtitle">Gediz Deltası</h2>
+            <p class="cover-desc">Yakın Çevremizdeki Yer Şekillerini Araştıralım</p>
+            <div class="cover-meta">
+                <div class="meta-item"><i class="fas fa-user"></i><span>Ekin Uçar - 629 10/A</span></div>
+                <div class="meta-item"><i class="fas fa-school"></i><span>Seyit Şanlı Anadolu Lisesi</span></div>
+                <div class="meta-item"><i class="fas fa-calendar"></i><span>Ocak 2026</span></div>
+            </div>
+        </div>
+        <div class="scroll-hint"><span>Aşağı kaydır veya → tuşuna bas</span><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <!-- SLIDE 2: Giriş ve Amaç -->
+    <section class="slide" id="slide-1">
+        <div class="slide-header"><span class="slide-number">01</span><h2>Giriş ve Amaç</h2></div>
+        <div class="slide-body two-column">
+            <div class="column">
+                <h3><i class="fas fa-bullseye"></i> Çalışmanın Amacı</h3>
+                <p class="lead-text">Bu sanal saha çalışmasının amacı, yakın çevremizde bulunan yer şekillerinin oluşumunda etkili olan <strong>aşınım ve birikim süreçlerini</strong> araştırmak ve bu süreçlerin yeryüzünü nasıl şekillendirdiğini anlamaktır.</p>
+                <div class="highlight-box">
+                    <h4>Araştırma Soruları</h4>
+                    <ul><li>Gediz Deltası nasıl oluşmuştur?</li><li>Hangi dış kuvvetler etkili olmuştur?</li><li>Bu alan Türkiye için neden önemlidir?</li><li>Gelecekte bu bölge nasıl değişecek?</li></ul>
+                </div>
+            </div>
+            <div class="column">
+                <h3><i class="fas fa-map-marked-alt"></i> Neden Gediz Deltası?</h3>
+                <p>Coğrafya biliminde saha çalışması, araştırma yöntemlerinin temelini oluşturur. Arazide yapılan gözlem ve incelemeler, teorik bilginin pratiğe dönüşmesini sağlar.</p>
+                <p><strong>Gediz Deltası</strong>, İzmir'in yakın çevresinde yer alan ve <em>akarsu birikim şekillerinin</em> en güzel örneklerinden birini sunan doğal bir laboratuvardır. Bu çalışmada Google Earth Pro kullanılarak sanal bir saha gezisi gerçekleştirilmiştir.</p>
+                <div class="info-badge"><i class="fas fa-lightbulb"></i><span>Delta, akarsuların denize veya göle döküldüğü yerlerde taşıdıkları malzemeleri biriktirmesiyle oluşan üçgen şekilli ovalardır.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: Konum -->
+    <section class="slide" id="slide-2">
+        <div class="slide-header"><span class="slide-number">02</span><h2>Konum ve Coğrafi Özellikler</h2></div>
+        <div class="slide-body">
+            <div class="map-container"><div id="map"></div></div>
+            <div class="detail-grid">
+                <div class="detail-card"><div class="detail-icon"><i class="fas fa-globe-europe"></i></div><div class="detail-content"><h4>Konum</h4><p>İzmir ili kuzeybatısı, Gediz Nehri'nin Ege Denizi'ne döküldüğü bölge</p></div></div>
+                <div class="detail-card"><div class="detail-icon"><i class="fas fa-compass"></i></div><div class="detail-content"><h4>Koordinatlar</h4><p>38°32' K - 26°53' D</p></div></div>
+                <div class="detail-card"><div class="detail-icon"><i class="fas fa-expand-arrows-alt"></i></div><div class="detail-content"><h4>Yüzölçümü</h4><p>Yaklaşık 40.000 hektar</p></div></div>
+                <div class="detail-card"><div class="detail-icon"><i class="fas fa-sun"></i></div><div class="detail-content"><h4>İklim</h4><p>Akdeniz İklimi</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: Nehir Havzası -->
+    <section class="slide" id="slide-3">
+        <div class="slide-header"><span class="slide-number">03</span><h2>Gediz Nehri ve Havzası</h2></div>
+        <div class="slide-body two-column">
+            <div class="column">
+                <h3><i class="fas fa-water"></i> Nehrin Özellikleri</h3>
+                <p>Gediz Nehri, Türkiye'nin Ege Bölgesi'ndeki en önemli akarsularından biridir. Murat Dağı'ndan (Kütahya) doğan nehir, yaklaşık <strong>401 kilometre</strong> boyunca akarak İzmir Körfezi'nin kuzeyinde denize dökülür.</p>
+                <div class="river-stats">
+                    <div class="stat"><div class="stat-value">401 km</div><div class="stat-label">Uzunluk</div></div>
+                    <div class="stat"><div class="stat-value">17.500 km²</div><div class="stat-label">Havza</div></div>
+                    <div class="stat"><div class="stat-value">115 m³/s</div><div class="stat-label">Debi</div></div>
+                </div>
+                <p>Nehir, yolculuğu boyunca <strong>Simav Çayı, Alaşehir Çayı, Nif Çayı</strong> gibi önemli kolları toplar. Bu kollar, nehrin taşıdığı alüvyon miktarını artırarak deltanın büyümesine katkı sağlar.</p>
+            </div>
+            <div class="column">
+                <h3><i class="fas fa-route"></i> Nehrin Yolculuğu</h3>
+                <div class="journey-timeline">
+                    <div class="journey-step"><div class="journey-icon">🏔️</div><div class="journey-content"><h4>Kaynak (Murat Dağı)</h4><p>1.500m yükseklikten doğar. Eğim fazla, aşındırma gücü yüksektir.</p></div></div>
+                    <div class="journey-step"><div class="journey-icon">🏞️</div><div class="journey-content"><h4>Orta Kesim (Manisa)</h4><p>Eğim azalır, menderes oluşturur. Alüvyal ovalar tarıma açılır.</p></div></div>
+                    <div class="journey-step"><div class="journey-icon">🌊</div><div class="journey-content"><h4>Mansap (Delta)</h4><p>Eğim sıfıra yaklaşır. Taşıma gücü azalır, delta oluşur.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: Oluşum -->
+    <section class="slide" id="slide-4">
+        <div class="slide-header"><span class="slide-number">04</span><h2>Delta Oluşum Süreci</h2></div>
+        <div class="slide-body">
+            <p class="intro-text">Delta oluşumu, binlerce yıl süren bir <strong>birikim sürecidir</strong>. Akarsuların yukarı havzadan aşındırarak taşıdığı malzemelerin deniz kıyısında birikmesiyle gerçekleşir:</p>
+            <div class="process-steps">
+                <div class="process-step"><div class="step-number">1</div><div class="step-content"><h4>Aşındırma</h4><p>Gediz Nehri, kaynak bölgesinden itibaren yatak ve yamaçlarındaki kayaçları aşındırır. Fiziksel ve kimyasal ayrışma ile parçalanan kayaçlar <strong>kum, kil, mil ve çakıl</strong> haline gelir.</p></div></div>
+                <div class="process-step"><div class="step-number">2</div><div class="step-content"><h4>Taşınma</h4><p>Malzemeler nehir suyu tarafından taşınır. İnce parçacıklar <strong>süspansiyon</strong>, orta boyuttakiler <strong>saltasyon</strong>, büyükler <strong>sürüklenerek</strong> taşınır. Gediz yılda 3-4 milyon ton sediment taşır.</p></div></div>
+                <div class="process-step"><div class="step-number">3</div><div class="step-content"><h4>Hız Kaybı</h4><p>Denize ulaşınca eğim sıfıra yaklaşır, akış hızı düşer. Önce ağır malzemeler (çakıl, kum), sonra hafif olanlar (mil, kil) çökelir. Bu süreç <strong>sedimantasyon</strong> adlanır.</p></div></div>
+                <div class="process-step"><div class="step-number">4</div><div class="step-content"><h4>Delta Şekli</h4><p>Biriken malzemeler deniz üzerine çıkar, kara haline gelir. Nehir kollarına ayrılır. Üçgen şeklinde ova oluşur. "Delta" adı Yunan harfi <strong>Δ</strong>'dan gelir.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: Aşınım Birikim -->
+    <section class="slide" id="slide-5">
+        <div class="slide-header"><span class="slide-number">05</span><h2>Aşınım ve Birikim Karşılaştırması</h2></div>
+        <div class="slide-body">
+            <p class="intro-text">Yeryüzü şekilleri <strong>iç kuvvetler</strong> tarafından oluşturulur, <strong>dış kuvvetler</strong> tarafından şekillendirilir. İki temel süreç:</p>
+            <div class="comparison-table">
+                <div class="comparison-column erosion">
+                    <div class="column-header"><i class="fas fa-wind"></i><h3>AŞINIM</h3></div>
+                    <div class="column-body">
+                        <div class="comparison-item"><h4>Tanım</h4><p>Kayaçların dış etkenler tarafından aşındırılarak koparılması ve taşınması sürecidir.</p></div>
+                        <div class="comparison-item"><h4>Etkenler ve Oluşan Şekiller</h4><ul><li><strong>Akarsular:</strong> Vadi, kanyon, dev kazanı</li><li><strong>Rüzgar:</strong> Mantar kaya, şahit kaya</li><li><strong>Buzullar:</strong> U vadisi, sirk</li><li><strong>Dalgalar:</strong> Falez, aşınım platformu</li></ul></div>
+                        <div class="comparison-item"><h4>Deltadaki Rolü</h4><p>Yukarı havzada gerçekleşen aşınım, delta için gerekli malzemeyi sağlar.</p></div>
+                    </div>
+                </div>
+                <div class="comparison-column accumulation">
+                    <div class="column-header"><i class="fas fa-layer-group"></i><h3>BİRİKİM</h3></div>
+                    <div class="column-body">
+                        <div class="comparison-item"><h4>Tanım</h4><p>Taşınan malzemelerin taşıma gücünün azaldığı yerlerde çökelmesi ve yığılması sürecidir.</p></div>
+                        <div class="comparison-item"><h4>Etkenler ve Oluşan Şekiller</h4><ul><li><strong>Akarsular:</strong> Delta, birikinti yelpazesi, ova</li><li><strong>Rüzgar:</strong> Kumul, lös</li><li><strong>Buzullar:</strong> Moren, buzultaş</li><li><strong>Dalgalar:</strong> Kıyı oku, tombolo, lagün</li></ul></div>
+                        <div class="comparison-item"><h4>Deltadaki Rolü</h4><p>Ana süreç! 40.000 hektar tamamen nehrin biriktirdiği alüvyonlardan oluşmuştur.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="balance-diagram"><div class="balance-label">Aşınım</div><div class="balance-bar"><div class="erosion-fill"></div><div class="accumulation-fill"></div></div><div class="balance-label">Birikim</div><p class="balance-note">Deltada birikim baskındır (%70)</p></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: Önemi -->
+    <section class="slide" id="slide-6">
+        <div class="slide-header"><span class="slide-number">06</span><h2>Türkiye İçin Önemi ve Değeri</h2></div>
+        <div class="slide-body">
+            <p class="intro-text">Gediz Deltası, Türkiye'nin en değerli sulak alanlarından biridir. Ekonomik, ekolojik ve bilimsel açıdan büyük önem taşır:</p>
+            <div class="importance-grid">
+                <div class="importance-card"><div class="importance-header"><i class="fas fa-wheat-awn"></i><h4>Tarımsal Değer</h4></div><div class="importance-body"><p>Alüvyal topraklar son derece verimlidir. <strong>Pamuk, üzüm, zeytin, sebze ve meyve</strong> üretimi yapılır. İzmir'in tarımsal üretiminde kritik rol oynar. Yıllık milyonlarca TL ekonomik değer üretir.</p></div></div>
+                <div class="importance-card"><div class="importance-header"><i class="fas fa-dove"></i><h4>Biyolojik Çeşitlilik</h4></div><div class="importance-body"><p><strong>290'dan fazla kuş türü</strong> barındırır. Flamingo, pelikan, balıkçıl ve leylek popülasyonları yaşar. <strong>RAMSAR Sözleşmesi</strong> kapsamında uluslararası öneme sahip sulak alan statüsündedir.</p></div></div>
+                <div class="importance-card"><div class="importance-header"><i class="fas fa-fish"></i><h4>Su Ürünleri</h4></div><div class="importance-body"><p>Lagünlerde <strong>balıkçılık ve su ürünleri</strong> yetiştiriciliği yapılır. Homa Dalyanı'nda geleneksel dalyan balıkçılığı sürdürülür. <strong>Tuz üretimi</strong> de önemli bir gelir kaynağıdır.</p></div></div>
+                <div class="importance-card"><div class="importance-header"><i class="fas fa-binoculars"></i><h4>Ekoturizm</h4></div><div class="importance-body"><p>Kuş gözlemciliği (birdwatching) için Türkiye'nin en önemli noktalarından biridir. <strong>Doğa fotoğrafçılığı</strong> ve bilimsel araştırmalar için laboratuvar niteliğindedir.</p></div></div>
+            </div>
+            <div class="ramsar-badge"><img src="https://www.ramsar.org/themes/ramsar/logo.svg" alt="RAMSAR" onerror="this.style.display='none'"><div><strong>RAMSAR Sulak Alanı</strong><p>Gediz Deltası, 1998 yılında RAMSAR listesine alınmış olup uluslararası öneme sahip sulak alanlar arasında yer almaktadır.</p></div></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: Gelecek -->
+    <section class="slide" id="slide-7">
+        <div class="slide-header"><span class="slide-number">07</span><h2>Gelecekte Olası Değişimler</h2></div>
+        <div class="slide-body">
+            <p class="intro-text">Aşınım ve birikim süreçleri dikkate alındığında, Gediz Deltası'nda gelecekte şu değişimler öngörülmektedir:</p>
+            <div class="future-timeline">
+                <div class="future-item positive"><div class="future-icon">🌊</div><div class="future-content"><h4>Delta Genişlemesi</h4><p>Gediz Nehri alüvyon taşımaya devam ettikçe, delta yılda birkaç metre denize doğru ilerleyecektir. Yeni kara alanları oluşacak, kıyı çizgisi kuzeybatıya kayacaktır. Bu süreç binlerce yıldır devam etmektedir.</p></div></div>
+                <div class="future-item neutral"><div class="future-icon">🏝️</div><div class="future-content"><h4>Lagünlerin Dolması</h4><p>Zamanla lagün gölleri (Homa Dalyanı, Çilazmak) alüvyonla dolarak karaya dönüşebilir. Bu durum kuş habitatlarını olumsuz etkileyebilir ancak yeni tarım alanları açılabilir.</p></div></div>
+                <div class="future-item negative"><div class="future-icon">🌡️</div><div class="future-content"><h4>İklim Değişikliği Riski</h4><p>Küresel ısınma ile deniz seviyesi yükselirse, alçak delta alanları sular altında kalabilir. Bu, tarım alanlarını ve yerleşim yerlerini tehdit edebilir. Tuzlu su girişi artabilir.</p></div></div>
+                <div class="future-item negative"><div class="future-icon">🏗️</div><div class="future-content"><h4>Baraj Etkisi</h4><p>Demirköprü Barajı ve diğer barajlar alüvyon taşınımını azaltmaktadır. Bu durum devam ederse delta küçülmeye başlayabilir. Kıyı erozyonu artabilir.</p></div></div>
+                <div class="future-item neutral"><div class="future-icon">🏭</div><div class="future-content"><h4>Kentleşme Baskısı</h4><p>İzmir'in büyümesiyle delta çevresinde yapılaşma baskısı artmaktadır. Sanayi ve konut alanları sulak alanları tehdit etmektedir. Koruma-kullanma dengesi önem kazanmaktadır.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: Koruma -->
+    <section class="slide" id="slide-8">
+        <div class="slide-header"><span class="slide-number">08</span><h2>Koruma Önerileri</h2></div>
+        <div class="slide-body two-column">
+            <div class="column">
+                <h3><i class="fas fa-shield-alt"></i> Mevcut Tehditler</h3>
+                <div class="threat-list">
+                    <div class="threat-item"><span class="threat-icon">⚠️</span><div><h4>Çevre Kirliliği</h4><p>Sanayi atıkları, tarımsal ilaçlar ve evsel atıklar su kalitesini düşürmektedir.</p></div></div>
+                    <div class="threat-item"><span class="threat-icon">⚠️</span><div><h4>Kaçak Yapılaşma</h4><p>Delta çevresinde izinsiz yapılar doğal alanları daraltmaktadır.</p></div></div>
+                    <div class="threat-item"><span class="threat-icon">⚠️</span><div><h4>Aşırı Su Kullanımı</h4><p>Tarımsal sulama için aşırı su çekimi nehrin debisini azaltmaktadır.</p></div></div>
+                    <div class="threat-item"><span class="threat-icon">⚠️</span><div><h4>İstilacı Türler</h4><p>Yabancı bitki ve hayvan türleri ekosistemi tehdit etmektedir.</p></div></div>
+                </div>
+            </div>
+            <div class="column">
+                <h3><i class="fas fa-leaf"></i> Çözüm Önerileri</h3>
+                <div class="solution-list">
+                    <div class="solution-item"><span class="solution-icon">✓</span><div><h4>Arıtma Tesisleri</h4><p>Endüstriyel ve evsel atık suların arıtılarak deşarj edilmesi sağlanmalıdır.</p></div></div>
+                    <div class="solution-item"><span class="solution-icon">✓</span><div><h4>Koruma Alanları</h4><p>Tampon bölgeler oluşturulmalı, yapılaşma sınırlandırılmalıdır.</p></div></div>
+                    <div class="solution-item"><span class="solution-icon">✓</span><div><h4>Sürdürülebilir Tarım</h4><p>Modern sulama teknikleri ve organik tarım teşvik edilmelidir.</p></div></div>
+                    <div class="solution-item"><span class="solution-icon">✓</span><div><h4>Eğitim ve Bilinçlendirme</h4><p>Yerel halk ve öğrenciler için çevre eğitim programları düzenlenmelidir.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: Sonuç -->
+    <section class="slide slide-conclusion" id="slide-9">
+        <div class="slide-header"><span class="slide-number">09</span><h2>Sonuç ve Değerlendirme</h2></div>
+        <div class="slide-body">
+            <div class="conclusion-content">
+                <div class="conclusion-main">
+                    <h3>Bu Çalışmada Öğrendiklerimiz</h3>
+                    <p>Bu sanal saha çalışmasında, İzmir'in yakın çevresinde bulunan <strong>Gediz Deltası</strong>'nı inceleyerek akarsu birikim şekillerinin nasıl oluştuğunu gözlemledik.</p>
+                    <div class="conclusion-points">
+                        <div class="conclusion-point"><i class="fas fa-check-circle"></i><span>Gediz Deltası, nehrin taşıdığı alüvyonların deniz kıyısında <strong>birikmesiyle</strong> oluşmuştur.</span></div>
+                        <div class="conclusion-point"><i class="fas fa-check-circle"></i><span><strong>Aşınım</strong> yukarı havzada malzeme sağlar, <strong>birikim</strong> deltada şekil oluşturur.</span></div>
+                        <div class="conclusion-point"><i class="fas fa-check-circle"></i><span>Delta, tarım, biyoçeşitlilik ve ekonomi açısından <strong>ulusal öneme</strong> sahiptir.</span></div>
+                        <div class="conclusion-point"><i class="fas fa-check-circle"></i><span>Gelecekte iklim değişikliği ve insan faaliyetleri deltayı <strong>dönüştürecektir</strong>.</span></div>
+                    </div>
+                </div>
+                <div class="sources-section">
+                    <h4><i class="fas fa-book"></i> Kaynakça</h4>
+                    <ul>
+                        <li>MEB 10. Sınıf Coğrafya Ders Kitabı, 2025-2026</li>
+                        <li>Google Earth Pro - Uydu Görüntüleri</li>
+                        <li>T.C. Tarım ve Orman Bakanlığı - Sulak Alanlar Raporu</li>
+                        <li>RAMSAR Türkiye Ulusal Komitesi</li>
+                        <li>İzmir Büyükşehir Belediyesi - Gediz Deltası Yönetim Planı</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="thank-you"><p>Sanal Saha Çalışması Sunumu</p><h3>Teşekkürler</h3><span class="student-name">Ekin Uçar - 629 10/A</span></div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
